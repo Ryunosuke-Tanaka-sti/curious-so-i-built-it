@@ -1,7 +1,7 @@
 """デモの原本を CodePen（2.0 の Pen）へ送る。初回は作成、2回目からは同じ Pen を更新する。
 
-    python3 push_codepen.py jump          # 何を送るかを出すだけ
-    python3 push_codepen.py jump --fire   # 実際に送る（公開される）
+    python3 push_codepen.py 01-jump          # 何を送るかを出すだけ
+    python3 push_codepen.py 01-jump --fire   # 実際に送る（公開される）
 
 - 設定は <デモ>/pen.json。作成すると id と version_id がここに書き足される
 - 鍵は環境変数 CODEPEN_API_KEY か、リポジトリ直下の .env（https://codepen.io/settings/api で作る）
@@ -85,7 +85,7 @@ def embed_code(conf):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("demo", help="デモのフォルダ名（例: jump）")
+    ap.add_argument("demo", help="デモのフォルダ名（例: 01-jump）")
     ap.add_argument("--fire", action="store_true", help="実際に送る")
     ap.add_argument("--force", action="store_true", help="CodePen 側の変更を上書きする")
     a = ap.parse_args()
