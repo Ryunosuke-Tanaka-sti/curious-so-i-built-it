@@ -1,0 +1,61 @@
+# 気になったので、作ってみた
+
+気になったことを、p5.js の小さなデモにして確かめるシリーズのコード置き場です。
+
+| デモ | 中身 | 触る |
+|---|---|---|
+| [`jump/`](jump/) | 同じ高さから、重力 9.8 と選んだ重力で同時に飛び降りる | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2aa64-424f-797d-911c-18dc4dd33295) |
+
+手元で動かすときは、フォルダの `index.html` をブラウザで開きます。`sketch.js` の先頭の数字を変えると、自分版になります。
+
+## デモの管理（作者用の手順）
+
+原本はこのリポジトリです。CodePen はそのコピーで、画面では直しません。
+
+### 準備（clone したら 1 回）
+
+```sh
+git config core.hooksPath .githooks          # 秘密のコミットを止めるフック
+git config user.email "<GitHub の noreply アドレス>"
+cp .env.example .env                         # CODEPEN_API_KEY を書く
+```
+
+API キーは <https://codepen.io/settings/api> で作ります。`.env` はコミットしません。もし公開してしまったら、消すより先に同じ画面で Rotate します（古いキーはすぐ止まります）。
+
+### 新しいデモを足す
+
+1. `<名前>/` に `index.html` と `sketch.js` を作る（無料プランは 1 Pen 3 ファイルまで）
+2. `<名前>/pen.json` を作る
+
+   ```json
+   {
+     "user": "ReiRyuSTI",
+     "title": "タイトル",
+     "description": "1 行の説明",
+     "tags": ["p5js"],
+     "files": ["index.html", "sketch.js"]
+   }
+   ```
+
+3. 送る内容を確かめてから、送る
+
+   ```sh
+   python3 push_codepen.py <名前>          # 表示だけ
+   python3 push_codepen.py <名前> --fire   # 送る（Pen は公開される）
+   ```
+
+4. `pen.json` に書き足された `id` と `version_id` もコミットする（消すと、次は別の Pen ができる）
+5. 出てきた iframe を記事に貼る
+
+### 直す
+
+原本を直して、同じコマンドを打ちます。CodePen 側が直接直されていたら止まります。
+
+記事を公開したあとは、Pen を更新すると記事のデモもその場で変わります。
+
+- 不具合の修正：同じ Pen を更新する
+- 動きや数字が変わる改良：新しいフォルダと新しい Pen を作る
+
+## ライセンス
+
+[MIT](LICENSE)。p5.js は CDN から読み込んでいて、このリポジトリには含みません（[p5.js のライセンス](https://github.com/processing/p5.js/blob/main/license.txt)）。
