@@ -17,27 +17,29 @@ const DT = 0.001;           // 計算の1コマ（秒）
 const BLUE = "#4a7bc4";
 const RED = "#d9482b";
 const INK = "#26345c";
+const PAPER = "#fcfbf6";
 
 let players = [];
-let gravitySlider, heightSlider, gravityLabel, heightLabel;
+let gravitySlider, heightSlider;
+let gravityButtons = [];
 let falling = false;
 let rest = 0;               // まだ計算していない時間（秒）
 
 function setup() {
-  document.body.style.cssText =
-    "margin:0;padding:12px;background:#fcfbf6;color:" + INK + ";font:16px/1.5 sans-serif";
-  const canvas = createCanvas(min(windowWidth - 24, 480), 300);
-  canvas.style("display", "block");
-  textFont("sans-serif");
-
-  const row = makeRow();
-  makeButton(row, "飛び降りる", drop, true);
-  for (const [name, g] of BUTTONS) {
-    makeButton(row, name, () => { gravitySlider.value(g); drop(); });
-  }
-  [gravitySlider, gravityLabel] = makeSlider("右の重力", 1, 80, START_GRAVITY, 0.1);
-  [heightSlider, heightLabel] = makeSlider("台の高さ", 0.5, 4, START_HEIGHT, 0.1);
+  makePage({
+    title: "ゲームの重力、|いくつ？",
+    about: "重力9.8の人と、選んだ重力の人が、同じ高さの台から同時に飛び降りる絵",
+    note: "「ゲーム風」の60は仮の値で、特定のゲームの実測ではありません。空気抵抗は入れていません。点は、0.05秒ごとの足の位置です。",
+    best: () => 320,
+  });
+  const [main] = addMain([["飛び降りる", drop]]);
+  mark(main, true);
+  gravityButtons = addChoice("右の人の重力", BUTTONS.map(([name, g]) =>
+    [name, () => { setSlider(gravitySlider, g); drop(); }]));
+  gravitySlider = addSlider("細かく", 1, 80, START_GRAVITY, 0.1, (v) => v.toFixed(1), reset);
+  heightSlider = addSlider("台の高さ", 0.5, 4, START_HEIGHT, 0.1, (v) => v.toFixed(1) + "m", reset);
   reset();
+  windowResized();
 }
 
 function reset() {
@@ -45,15 +47,16 @@ function reset() {
   rest = 0;
   players = [
     { g: REAL_GRAVITY, color: BLUE },
-    { g: gravitySlider.value(), color: RED },
+    { g: gravitySlider.valueAsNumber, color: RED },
   ];
   for (const p of players) {
-    p.y = heightSlider.value();  // 足の高さ（m）。台の上から始まる
+    p.y = heightSlider.valueAsNumber;  // 足の高さ（m）。台の上から始まる
     p.v = 0;                // 速さ（m/秒）。上向きがプラス
     p.time = 0;             // 飛び降りてからの時間（秒）
     p.landed = false;
     p.trail = [];
   }
+  BUTTONS.forEach(([, g], i) => mark(gravityButtons[i], g === gravitySlider.valueAsNumber));
 }
 
 function drop() {
@@ -83,79 +86,194 @@ function draw() {
     }
     if (players.every((p) => p.landed)) falling = false;
   }
-  gravityLabel.html(gravitySlider.value().toFixed(1));
-  heightLabel.html(heightSlider.value().toFixed(1) + "m");
   drawScene();
 }
 
 function drawScene() {
-  const ground = 236;
-  const meter = 48;         // 1m を何ピクセルで描くか
-  background("#fcfbf6");
+  const wide = width / page.k, high = height / page.k;
+  const ground = high - 58;
+  const meter = (ground - 44) / 4;   // 1m を何ピクセルで描くか（4m の台に立っても、頭が入るように）
+  clear();
+  scale(page.k);
 
+  strokeWeight(1);
   textSize(12);
   textAlign(LEFT, CENTER);
   for (let m = 1; m <= 4; m++) {
     stroke("#d5e3ee");
-    line(30, ground - m * meter, width, ground - m * meter);
+    line(30, ground - m * meter, wide, ground - m * meter);
     noStroke();
     fill(INK);
     text(m + "m", 2, ground - m * meter);
   }
   stroke(INK);
-  line(0, ground, width, ground);
+  line(0, ground, wide, ground);
 
   noStroke();
   textAlign(CENTER, CENTER);
   players.forEach((p, i) => {
-    const x = width * (i === 0 ? 0.35 : 0.75);
+    const x = wide * (i === 0 ? 0.35 : 0.77);
     const y = ground - p.y * meter;
     fill(INK);
-    rect(x - 62, ground - heightSlider.value() * meter, 52, 4);  // 台
+    rect(x - 62, ground - heightSlider.valueAsNumber * meter, 52, 4);  // 台
     fill(p.color);
     for (const t of p.trail) circle(x + 28, ground - t * meter, 5);
     rect(x - 14, y - 34, 28, 34, 7);
     fill(255);
     circle(x - 5, y - 21, 4);
     circle(x + 6, y - 21, 4);
-    fill(INK);
+    fill(p.color);
+    textStyle(BOLD);
     textSize(14);
-    text("重力 " + p.g.toFixed(1), x, ground + 18);
+    text("重力 " + p.g.toFixed(1), x, ground + 16);
+    textStyle(NORMAL);
+    fill(INK);
     textSize(20);
-    text(p.time > 0 ? p.time.toFixed(2) + "秒" : "–", x, ground + 44);
+    text(p.time > 0 ? p.time.toFixed(2) + "秒" : "–", x, ground + 42);
+  });
+  showMessage();
+}
+
+function showMessage() {
+  const [left, right] = players;
+  if (!left.landed || !right.landed) {
+    say("どっちが先に、着地する？", "同じ高さから、同時に落ちます。");
+  } else if (left.g === right.g) {
+    say("着地は、同時", "同じ重力なら、差はつかない。");
+  } else {
+    const gap = left.time - right.time;
+    say(`右が、${Math.abs(gap).toFixed(2)}秒${gap > 0 ? "早い" : "遅い"}`,
+      `重力は${(right.g / left.g).toFixed(1)}倍、時間は${(right.time / left.time).toFixed(1)}倍。`);
+  }
+}
+
+// ---- 画面の形 ----
+// 広い所（幅640以上）は16:9で、左に絵、右に操作。狭い所は縦に積んで、高さ650まで。余白は8の倍数（1em = 16）
+// 絵は scale(page.k) してから描く。中での大きさは width / page.k と height / page.k
+let page;
+
+// title：「|」の所でだけ行を分ける。best：縦に積むときの、絵の高さの上限（横幅を受け取る関数）
+function makePage({ title, about, note, best }) {
+  document.head.insertAdjacentHTML("beforeend", `<style>
+body{margin:0;background:${PAPER};color:${INK};font-family:sans-serif}
+#page{position:relative;margin:0 auto;box-sizing:border-box;line-height:1.5}
+#page *{box-sizing:border-box;margin:0}
+#page canvas{display:block}
+#page button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;padding:0;white-space:nowrap}
+#page :focus-visible{outline:3px solid #3f7bff;outline-offset:2px}
+#head h1{font-size:1.125em;line-height:1.4}#head span{display:inline-block}
+#page #ask{position:relative;float:right;width:1.75em;height:1.75em;margin:-.2em 0 -1em .5em;line-height:1;border:1.5px solid #b9bdc9;border-radius:50%;background:none}
+#ask::after{content:"";position:absolute;inset:-.5em}
+#page .main{display:grid;gap:.5em;margin-top:.75em}
+#page .main button{height:3em;border-radius:.5em;border:1.5px solid ${INK};background:none;font-weight:bold}
+#page .main button+button,#page .main button:not(:only-child){font-size:.875em;height:3.429em}
+#page .main button[aria-pressed=true]{background:${INK};color:#fff}
+#page .caption{font-size:.8125em;margin-top:1.23em}
+#page .choice{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.5em;margin-top:.25em}
+#page .choice button{height:3.143em;font-size:.875em;border-radius:.571em;border:1.5px solid #b9bdc9;background:none;color:#5d667f}
+#page .choice button[aria-pressed=true]{border-color:${RED};background:#fbeae5;color:#a5301a;font-weight:bold}
+#page .slide{display:grid;grid-template-columns:auto 1fr 3.3em;align-items:center;gap:.75em;height:2.5em;margin-top:.5em;font-size:.875em}
+#page .slide input{width:100%;min-width:0;height:2.5em;accent-color:${RED}}#page .slide output{text-align:right;font-weight:bold}
+#page #lead{font-weight:bold;margin-top:.5em;min-height:1.5em}#detail{font-size:.875em;min-height:1.5em}
+#page #note{position:absolute;inset:auto 1em 1em;z-index:2;padding:1em;border-radius:.5em;border:1.5px solid ${INK};background:${PAPER};font-size:.875em}
+#page #note button{display:block;width:100%;height:3em;margin-top:.75em;border:1.5px solid ${INK};border-radius:.5em}
+#page.tall{padding:1em}.tall #view{margin:.75em 0 0}.tall #side{display:contents}
+.wide{display:grid;grid-template-columns:62% 38%;align-items:center}
+.wide #view{padding:1em .5em 1em 1em;height:100%}.wide #side{padding:0 1em}
+</style>`);
+  const box = document.createElement("div");
+  box.id = "page";
+  box.innerHTML = `
+<div id="view" role="img" aria-label="${about}"></div>
+<div id="side">
+  <div id="head"><button id="ask" aria-label="仮の値と、省いたこと">？</button>
+  <h1>${title.split("|").map((s) => `<span>${s}</span>`).join("")}</h1></div>
+  <div id="controls"><p id="lead" aria-live="polite"></p><p id="detail"></p></div>
+</div>
+<div id="note" hidden>${note}<button>閉じる</button></div>`;
+  document.body.append(box);
+  page = { box, best, k: 1 };
+  for (const e of box.querySelectorAll("[id]")) page[e.id] = e;
+  const close = page.note.lastChild;
+  page.ask.onclick = () => { page.note.hidden = false; close.focus(); };
+  close.onclick = () => { page.note.hidden = true; page.ask.focus(); };
+  createCanvas(100, 100).parent(page.view);
+  textFont("sans-serif");
+}
+
+function addPart(html) {
+  page.lead.insertAdjacentHTML("beforebegin", html);
+  return page.lead.previousElementSibling;
+}
+
+// 主役のボタン（1つか2つ）。columns：2つのときの幅の比
+function addMain(buttons, columns = "1fr") {
+  const row = addPart(`<div class="main" style="grid-template-columns:${columns}"></div>`);
+  return fillRow(row, buttons);
+}
+
+// 見出しと、同じ幅のボタン
+function addChoice(caption, buttons) {
+  addPart(`<p class="caption">${caption}</p>`);
+  return fillRow(addPart('<div class="choice"></div>'), buttons);
+}
+
+function fillRow(row, buttons) {
+  return buttons.map(([name, action]) => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.onclick = action;       // キーボードでも押せるように click で受ける
+    row.append(b);
+    return b;
   });
 }
 
-// ---- ボタンとスライダーを作る ----
-function makeRow() {
-  const row = createDiv();
-  row.style("display:flex;gap:8px;align-items:center;margin:8px 0;max-width:480px");
-  return row;
+function mark(button, on) {
+  button.setAttribute("aria-pressed", String(on));
 }
 
-function makeButton(row, name, action, main = false) {
-  const b = createButton(name);
-  b.parent(row);
-  b.style(
-    (main ? "flex:1.7" : "flex:1") + ";min-height:46px;padding:0 4px;font:inherit;border-radius:4px;cursor:pointer;" +
-    "border:1.5px solid " + INK + ";" +
-    (main ? "background:" + INK + ";color:#fff" : "background:none;color:" + INK)
-  );
-  b.elt.onclick = action;   // キーボードでも押せるように click で受ける
+function addSlider(name, from, to, value, step, say, action) {
+  const id = "s" + page.box.querySelectorAll(".slide").length;
+  const row = addPart(`<div class="slide"><label for="${id}">${name}</label><input id="${id}" type="range" min="${from}" max="${to}" step="${step}"><output></output></div>`);
+  const slider = row.querySelector("input");
+  const show = () => { row.lastChild.textContent = say(slider.valueAsNumber); };
+  slider.value = value;
+  slider.oninput = () => { show(); action(); };
+  show();
+  return slider;
 }
 
-function makeSlider(name, from, to, value, step) {
-  const row = makeRow();
-  const slider = createSlider(from, to, value, step);
-  const label = createElement("label", name);
-  const number = createSpan("");
-  label.parent(row);
-  slider.parent(row);
-  number.parent(row);
-  slider.id("s-" + from + "-" + to);
-  label.attribute("for", slider.id());
-  slider.style("flex:1;min-width:0;height:32px");
-  number.style("width:48px;text-align:right");
-  slider.input(reset);
-  return [slider, number];
+function setSlider(slider, value) {
+  slider.value = value;
+  slider.oninput();
+}
+
+// 結果の一言。1行に収まるように、lead は12文字、detail は16文字くらいまでにする
+function say(lead, detail) {
+  if (page.lead.textContent !== lead) page.lead.textContent = lead;
+  if (page.detail.textContent !== detail) page.detail.textContent = detail;
+}
+
+function windowResized() {
+  const { box, view, side, head } = page;
+  const room = document.documentElement.clientWidth, wide = room >= 640;
+  const w = min(room, wide ? 960 : 640);
+  page.k = wide ? w / 700 : 1;
+  box.className = wide ? "wide" : "tall";
+  box.style.width = w + "px";
+  box.style.fontSize = 16 * page.k + "px";
+  if (wide) {
+    side.prepend(head);
+    box.prepend(view);
+    box.style.height = Math.floor(w * 9 / 16) + "px";
+    view.style.height = "";
+    resizeCanvas(w * 0.62 - 24 * page.k, w * 9 / 16 - 32 * page.k);
+  } else {
+    box.prepend(head);        // 縦に積むときは、題を絵の上に置く
+    box.style.height = "auto";
+    view.style.height = "0";
+    const high = Math.floor(constrain(650 - box.offsetHeight, 200, page.best(w - 32)));
+    view.style.height = high + "px";
+    resizeCanvas(w - 32, high);
+  }
 }
