@@ -1,6 +1,6 @@
 {
   "user": "ReiRyuSTI",
-  "title": "#01 ゲームのジャンプ、重力いくつ？",
+  "title": "#01 ゲームの重力、いくつ？",
   "description": "同じ高さから、重力9.8と選んだ重力で同時に飛び降りる。p5.js 1.11.3",
   "tags": [
     "p5js",
@@ -11,5 +11,5 @@
     "sketch.js"
   ],
   "id": "01a2aa64-424f-797d-911c-18dc4dd33295",
-  "version_id": "01a2aa78-f643-7b3a-8dba-ee075684880a"
+  "version_id": "01a2ab73-f7c5-7f98-96d6-a46b093c0a7c"
 }
