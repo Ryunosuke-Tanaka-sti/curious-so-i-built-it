@@ -1,0 +1,15 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "#03 ブロック崩しのボールは、なぜ止まらない？",
+  "description": "何も失わないブロック崩しの世界と、重力・壁の損失・空気抵抗がある自然の世界で、同時にボールを投げる。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "physics"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ],
+  "id": "01a2ab81-7284-70eb-81ab-fcf6f452785e",
+  "version_id": "01a2ab81-7284-70ec-a36b-1eb468577900"
+}

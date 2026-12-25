@@ -1,0 +1,15 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "#04 1%を100回引けば当たる？",
+  "description": "1000人が1%のガチャを一斉に100回引く。当たった人から赤くなる。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "probability"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ],
+  "id": "01a2ab81-87c8-7db4-a731-dea8fef6c887",
+  "version_id": "01a2ab81-87c8-7db5-90d6-fa67fa317d38"
+}

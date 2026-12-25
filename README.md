@@ -5,6 +5,9 @@
 | 番号 | デモ | 中身 | 触る |
 |---|---|---|---|
 | #01 | [`01-gravity/`](01-gravity/) | 同じ高さから、重力 9.8 と選んだ重力で同時に飛び降りる | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2aa64-424f-797d-911c-18dc4dd33295) |
+| #02 | [`02-hopping/`](02-hopping/) | 何も失わない理想のホッピングと、空気抵抗やばねの損失がある現実のホッピングを並べる | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2ab81-5c93-70e6-b1ef-74522db94989) |
+| #03 | [`03-wall-bounce/`](03-wall-bounce/) | ブロック崩しの世界と、重力・壁の損失・空気抵抗がある自然の世界で、同時にボールを投げる | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2ab81-7284-70eb-81ab-fcf6f452785e) |
+| #04 | [`04-gacha/`](04-gacha/) | 1000人が、1% のガチャを一斉に100回引く | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2ab81-87c8-7db4-a731-dea8fef6c887) |
 
 手元で動かすときは、フォルダの `index.html` をブラウザで開きます。`sketch.js` の先頭の数字を変えると、自分版になります。
 
