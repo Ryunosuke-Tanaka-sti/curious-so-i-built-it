@@ -1,30 +1,41 @@
 // ゲームの重力、いくつ？
 // 左は現実の重力、右は選んだ重力。同じ高さから、同時に飛び降ります。
 // p5.js 1.11.3
+//
+// 【読む順番】
+//   1. すぐ下の数字      … 変えるだけで、自分版になる
+//   2. move(p)           … 主役。重力で落ちる計算は、ここの2行だけ
+//   3. reset() と draw() … 始まりの状態と、くり返し
+//   「画面の形」から下は、ボタンや見た目を作る部品。読まなくても遊べます
+//
+// 【実験】 「実験1」〜「実験4」を探して、行の頭の // を外すと動きが変わります。
+//   1つずつ試して、終わったら // を戻してください
 
 // ---- ここをいじると、自分版になります ----
-const REAL_GRAVITY = 9.8;   // 左の重力（地球）
-const START_GRAVITY = 60;   // 右の重力の最初の値
+const REAL_GRAVITY = 9.8;   // 左の重力（地球）。単位は m/秒²。「1秒ごとに、速さが秒速9.8mずつ増える」という意味
+const START_GRAVITY = 60;   // 右の重力の最初の値。1〜80 で、気持ちいい値を探してみよう
 const START_HEIGHT = 2;     // 台の高さの最初の値（m）
-const BUTTONS = [           // 1行足すと、ボタンが増えます
+const BUTTONS = [           // [名前, 重力]。1行足すと、ボタンが増えます
   ["月", 1.6],
+  // ["火星", 3.7],         // 実験1：ボタンを増やす。名前と数字を変えれば、自分の星も作れる
   ["地球", 9.8],
   ["ゲーム風", 60],         // 仮の値。特定のゲームの実測ではない
 ];
 // ------------------------------------------
 
-const DT = 0.001;           // 計算の1コマ（秒）
+const DT = 0.001;           // 計算の1コマ（秒）。0.001秒ずつ、少しずつ動かす。小さいほど正確
 const BLUE = "#4a7bc4";
 const RED = "#d9482b";
 const INK = "#26345c";
 const PAPER = "#fcfbf6";
 
-let players = [];
+let players = [];           // 飛び降りる2人。[0] が左、[1] が右
 let gravitySlider, heightSlider;
 let gravityButtons = [];
-let falling = false;
+let falling = false;        // 落ちている途中なら true
 let rest = 0;               // まだ計算していない時間（秒）
 
+// 最初に1回だけ動く。画面とボタンを作る
 function setup() {
   makePage({
     title: "ゲームの重力、|いくつ？",
@@ -42,6 +53,7 @@ function setup() {
   windowResized();
 }
 
+// 2人を台の上に戻す
 function reset() {
   falling = false;
   rest = 0;
@@ -51,36 +63,45 @@ function reset() {
   ];
   for (const p of players) {
     p.y = heightSlider.valueAsNumber;  // 足の高さ（m）。台の上から始まる
-    p.v = 0;                // 速さ（m/秒）。上向きがプラス
+    p.v = 0;                // 速さ（m/秒）。上向きがプラス。0 なら、そっと落ちる
+    // p.v = 3;             // 実験2：上に跳んでから落ちる。台を1mにして「月」を押すと、違いがよく分かる
     p.time = 0;             // 飛び降りてからの時間（秒）
-    p.landed = false;
-    p.trail = [];
+    p.landed = false;       // 着地したら true
+    p.trail = [];           // 足あと（通った高さの記録）
   }
   BUTTONS.forEach(([, g], i) => mark(gravityButtons[i], g === gravitySlider.valueAsNumber));
 }
 
+// 「飛び降りる」を押したとき
 function drop() {
   reset();
   falling = true;
 }
 
-// 主役はこの2行：速さは重力のぶん減り、高さは速さのぶん変わる
+// 1人を、DT 秒ぶんだけ動かす
+// 主役は最初の2行：速さは重力のぶん減り、高さは速さのぶん変わる
 function move(p) {
-  p.v -= p.g * DT;
-  p.y += p.v * DT;
+  p.v -= p.g * DT;          // 新しい速さ = 今の速さ − 重力 × 時間（下向きはマイナス）
+  p.y += p.v * DT;          // 新しい高さ = 今の高さ + 速さ × 時間
+
+  // 実験3：空気の抵抗を足す。速いほど強く押し返される。0.5 は仮の値で、大きいほどふんわり落ちる
+  // p.v -= 0.5 * p.v * Math.abs(p.v) * DT;
 
   p.time += DT;
   if (p.time >= p.trail.length * 0.05) p.trail.push(p.y);  // 0.05秒ごとの足あと
-  if (p.y <= 0) {
+  if (p.y <= 0) {           // 地面に着いた
     p.y = 0;
+    // 実験4：着地で跳ね返る。0.6 は残る速さの割合（1未満にする）。秒数は、止まるまでの時間になる
+    // if (p.v < -1) { p.v = -p.v * 0.6; return; }
     p.landed = true;
   }
 }
 
+// 1秒に何十回も、くり返し動く
 function draw() {
   if (falling) {
-    rest += min(deltaTime / 1000, 0.05);
-    while (rest >= DT) {
+    rest += min(deltaTime / 1000, 0.05);  // 前の画面から過ぎた時間をためる
+    while (rest >= DT) {                  // ためた時間を、DT ずつ計算に使う
       for (const p of players) if (!p.landed) move(p);
       rest -= DT;
     }
@@ -89,6 +110,7 @@ function draw() {
   drawScene();
 }
 
+// 今の高さを、絵にする
 function drawScene() {
   const wide = width / page.k, high = height / page.k;
   const ground = high - 58;
@@ -134,6 +156,7 @@ function drawScene() {
   showMessage();
 }
 
+// 結果の一言を決める
 function showMessage() {
   const [left, right] = players;
   if (!left.landed || !right.landed) {
@@ -146,6 +169,8 @@ function showMessage() {
       `重力は${(right.g / left.g).toFixed(1)}倍、時間は${(right.time / left.time).toFixed(1)}倍。`);
   }
 }
+
+// ==== ここから下は、画面の部品。重力の計算は出てきません ====
 
 // ---- 画面の形 ----
 // 広い所（幅640以上）は16:9で、左に絵、右に操作。狭い所は縦に積んで、高さ650まで。余白は8の倍数（1em = 16）
