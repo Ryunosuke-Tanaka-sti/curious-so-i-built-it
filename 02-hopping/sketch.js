@@ -1,14 +1,13 @@
 // ホッピングは、乗っているだけで跳び続ける？
-// 左は理想（何も失わない）、右は現実（空気抵抗と、ばねの損失がある）。
+// 左は理想（何も失わない）、右は現実（ばねの損失がある）。
 // p5.js 1.11.3
 
 // ---- ここをいじると、自分版になります。数字はどれも仮の値 ----
 const START_SPRING = 12000; // ばねの硬さの最初の値（N/m。1m縮めるのに要る力）
 const WEIGHT = 50;          // 乗る人の重さ（kg）
-const PUSH = 200;           // 踏む力（N）
+const LEG = 0.01;           // 踏むと、脚でさらに縮ませる長さ（m）
 const START_HEIGHT = 0.3;   // 最初の高さ（m）
 const HOPS = 8;             // 何回はねたら止めるか
-const AIR = 0.36;           // 空気抵抗の大きさ（力 = AIR × 速さ × 速さ）
 const KEEP = 0.95;          // ばねの損失。はねるたびに残る速さ（1なら減らない）
 // ------------------------------------------
 
@@ -22,7 +21,6 @@ const PAPER = "#fcfbf6";
 let hoppers = [];
 let springSlider;
 let pushButtons = [];
-const losses = { "空気抵抗": true, "ばねの損失": true };  // 右だけに効く
 let pushing = false;
 let running = false;
 let rest = 0;               // まだ計算していない時間（秒）
@@ -30,23 +28,16 @@ let rest = 0;               // まだ計算していない時間（秒）
 function setup() {
   makePage({
     title: "ホッピングは、|乗っているだけで跳び続ける？",
-    about: "何も失わない理想のホッピングと、空気抵抗やばねの損失がある現実のホッピングが、並んで跳ねる絵",
-    note: "体重や空気抵抗、ばねの損失は、仮の値です。踏む力は、ばねが伸びるときだけ足しています。横の線は、いちばん最近のてっぺんの高さです。",
-    best: () => 320,
+    about: "何も失わない理想のホッピングと、ばねの損失がある現実のホッピングが、並んで跳ねる絵",
+    note: "体重やばねの損失は、仮の値です。踏むと、ばねがいちばん縮んだ所で、脚がさらに1cm縮ませます。横の線は、いちばん最近のてっぺんの高さです。",
+    best: () => 410,
   });
   page.head.querySelector("h1").style.fontSize = "1em";   // 長い題を2行に収める
   pushButtons = addMain([
     ["ただ乗る", () => start(false)],
-    ["伸びるとき踏む", () => start(true)],
+    ["縮んだ所で踏む", () => start(true)],
   ], "4fr 5fr");
   choose(false);
-  const names = Object.keys(losses);
-  const switches = addChoice("現実だけにあるもの（押すと外れる）", names.map((name, i) => [name, () => {
-    losses[name] = !losses[name];
-    mark(switches[i], losses[name]);
-    reset();
-  }]));
-  names.forEach((name, i) => mark(switches[i], losses[name]));
   springSlider = addSlider("ばねの硬さ", 7000, 20000, START_SPRING, 1000, String, reset);
   reset();
   windowResized();
@@ -56,8 +47,8 @@ function reset() {
   running = false;
   rest = 0;
   hoppers = [
-    { name: "理想", color: BLUE, air: 0, keep: 1 },
-    { name: "現実", color: RED, air: losses["空気抵抗"] ? AIR : 0, keep: losses["ばねの損失"] ? KEEP : 1 },
+    { name: "理想", color: BLUE, keep: 1 },
+    { name: "現実", color: RED, keep: KEEP },
   ];
   for (const p of hoppers) {
     p.k = springSlider.valueAsNumber;
@@ -66,6 +57,7 @@ function reset() {
     p.hops = 0;
     p.top = START_HEIGHT;   // いちばん最近のてっぺん
     p.done = false;
+    p.press = 0;            // 脚の矢印を出しておく残り時間（秒）
   }
 }
 
@@ -84,15 +76,19 @@ function start(push) {
 // 主役はこの1行：ばねの力 = 硬さ × 縮み
 function move(p) {
   const shrink = max(0, -p.y);
-  let force = p.k * shrink;
-  if (pushing && shrink > 0 && p.v > 0) force += PUSH;  // 伸びるときだけ踏む
-  force -= p.air * p.v * abs(p.v);                      // 空気抵抗は、動きと逆向き
+  const force = p.k * shrink;
 
   const before = { y: p.y, v: p.v };
   p.v += (force / WEIGHT - GRAVITY) * DT;
   p.y += p.v * DT;
+  p.press = max(0, p.press - DT);
+  if (pushing && p.y < 0 && before.v < 0 && p.v >= 0) {     // いちばん縮んだ所
+    p.y -= LEG;                                             // 脚を伸ばして、ばねをさらに縮ませる
+    p.press = 0.25;
+  }
   if (before.y < 0 && p.y >= 0) p.v *= p.keep;              // 地面を離れた
   if (p.y > 0 && before.v > 0 && p.v <= 0) {                // てっぺん
+    if (pushing) p.y += LEG;                                // 空中で、伸ばした脚を戻す
     p.top = p.y;
     p.hops++;
     if (p.hops >= HOPS) p.done = true;
@@ -159,6 +155,21 @@ function drawScene() {
     circle(x - 5, seat - 24, 4);
     circle(x + 6, seat - 24, 4);
 
+    // 脚の力（いちばん縮んだ所で、台を下へ押す）
+    if (p.press > 0) {
+      stroke(RED);
+      strokeWeight(3);
+      line(x + 32, seat - 34, x + 32, seat);
+      line(x + 26, seat - 7, x + 32, seat);
+      line(x + 38, seat - 7, x + 32, seat);
+      strokeWeight(1);
+      noStroke();
+      fill(RED);
+      textAlign(CENTER, CENTER);
+      textSize(14);
+      text("脚", x + 32, seat - 46);
+    }
+
     // 最近のてっぺん
     stroke(p.color);
     line(x - 34, ground - p.top * meter, x + 34, ground - p.top * meter);
@@ -185,13 +196,9 @@ function showMessage() {
   }
   const b = Math.round(real.top / START_HEIGHT * 100);
   if (pushing) {
-    say(`踏んだら、現実は${b}%に`, "踏んだぶん、高く跳べる。");
-  } else if (real.keep < 1) {
-    say(`${HOPS}回で、現実は${b}%に`, "はねるたび、ばねで勢いが減る。");
-  } else if (real.air > 0) {
-    say(`${HOPS}回で、現実は${b}%に`, "空気だけなら、少ししか減らない。");
+    say(`踏んだら、現実は${b}%に`, "縮ませたぶん、高く跳べる。");
   } else {
-    say("どちらも、同じ高さ", "何も失わなければ、跳び続ける。");
+    say(`${HOPS}回で、現実は${b}%に`, "はねるたび、ばねで勢いが減る。");
   }
 }
 
