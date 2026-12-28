@@ -1,12 +1,12 @@
 // ブロック崩しのボールは、なぜ止まらない？
 // 左はブロック崩しの世界（何も失わない）、右は自然の世界。同じ速さ・同じ向きに投げます。
+// 反発係数の話にしぼるため、空気抵抗はないものとします。
 // p5.js 1.11.3
 
 // ---- ここをいじると、自分版になります。数字はどれも仮の値 ----
 const START_SPEED = 5;      // 投げる速さ（m/秒）
 const START_ANGLE = 50;     // 投げる向き（度。0が右、90が真上）
 const START_BOUNCE = 0.75;  // 反発係数の最初の値（1なら、当たっても速さが減らない）
-const AIR = 0.018;          // 空気抵抗（速さの2乗にかける。テニスボールくらい）
 const SECONDS = 10;         // 何秒たったら止めるか
 const VOLUME = 0.7;         // 音の大きさ（0で無音）
 const PITCH = 440;          // 音の高さ（Hz。演出）
@@ -24,7 +24,7 @@ const PAPER = "#fcfbf6";
 let balls = [];
 let bounceSlider;
 let page;                   // 画面の部品（いちばん下の「画面の形」で作る）
-const nature = { "重力": true, "壁の損失": true, "空気抵抗": true };  // 右だけに効く
+const nature = { "重力": true, "壁の損失": true };  // 右だけに効く
 let soundOn = true;         // 当たる音を鳴らすか
 let audio;                  // 音を出す装置。「投げる」を押したときに作る
 let running = false;
@@ -71,11 +71,10 @@ function reset() {
   time = 0;
   rest = 0;
   balls = [
-    { name: "ブロック崩し", color: BLUE, g: 0, air: 0, bounce: 1 },
+    { name: "ブロック崩し", color: BLUE, g: 0, bounce: 1 },
     {
       name: "自然", color: RED,
       g: nature["重力"] ? GRAVITY : 0,
-      air: nature["空気抵抗"] ? AIR : 0,
       bounce: nature["壁の損失"] ? bounceSlider.valueAsNumber : 1,
     },
   ];
@@ -102,9 +101,7 @@ function speed(b) {
 }
 
 function move(b) {
-  const v = speed(b);
-  b.vx -= b.air * v * b.vx * DT;
-  b.vy -= (b.g + b.air * v * b.vy) * DT;
+  b.vy -= b.g * DT;
   b.x += b.vx * DT;
   b.y += b.vy * DT;
   [b.x, b.vx] = hitWall(b, b.x, b.vx, ROOM.w);
@@ -204,7 +201,7 @@ function showMessage() {
   if (time >= SECONDS) {
     const real = balls[1];
     const lossy = real.bounce < 1;
-    lead = lossy || real.air > 0
+    lead = lossy
       ? `${SECONDS}秒で、自然は${Math.round(speed(real) / START_SPEED * 100)}%に`
       : "どちらも、止まらない";
     detail = lossy ? "ポンと鳴るたび、勢いが減る。" : "壁で減らないと、音もしない。";
@@ -227,7 +224,7 @@ body{margin:0;background:${PAPER};color:${INK};font-family:sans-serif}
 #sound{display:block;border:0;background:none;padding:.35em 0;font-size:.8125em!important;opacity:.85}
 #start{display:block;width:100%;height:3em;margin-top:.5em!important;border:0;border-radius:.5em;background:${INK};color:#fff!important;font-weight:bold!important}
 #caption{font-size:.8125em;margin-top:1.23em!important}
-#switches{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;margin-top:.25em!important}
+#switches{display:grid;grid-template-columns:repeat(2,1fr);gap:.5em;margin-top:.25em!important}
 #switches button{height:3.143em;padding:0;font-size:.875em;white-space:nowrap;border-radius:.571em;border:1.5px solid #b9bdc9;background:none;color:#5d667f}
 #switches button[aria-pressed=true]{border-color:${RED};background:#fbeae5;color:#a5301a;font-weight:bold}
 #slide{display:grid;grid-template-columns:auto 1fr 2.5em;align-items:center;gap:.75em;height:2.5em;margin-top:.5em!important;font-size:.875em}
@@ -253,7 +250,7 @@ body{margin:0;background:${PAPER};color:${INK};font-family:sans-serif}
   <div id="slide"><label for="slider">反発係数</label><input id="slider" type="range" min="0.5" max="1" step="0.05"><output id="number"></output></div>
   <p id="lead" aria-live="polite"></p><p id="detail"></p></div>
 </div>
-<div id="note" hidden>反発係数や空気抵抗は、仮の値です。ボールは見やすいように大きく描き、床との摩擦と、ボールの回転は入れていません。音は、壁で失ったエネルギーがあるときだけ鳴ります。音の高さと音色は演出です。<button>閉じる</button></div>`;
+<div id="note" hidden>反発係数は、仮の値です。空気抵抗は、ないものとしています。ボールは見やすいように大きく描き、床との摩擦と、ボールの回転は入れていません。音は、壁で失ったエネルギーがあるときだけ鳴ります。音の高さと音色は演出です。<button>閉じる</button></div>`;
   document.body.append(box);
   const parts = { box, k: 1 };
   for (const e of box.querySelectorAll("[id]")) parts[e.id] = e;
