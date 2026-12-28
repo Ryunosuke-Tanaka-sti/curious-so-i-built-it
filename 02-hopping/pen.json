@@ -1,7 +1,7 @@
 {
   "user": "ReiRyuSTI",
   "title": "#02 ホッピングは、乗っているだけで跳び続ける？",
-  "description": "何も失わない理想のホッピングと、空気抵抗やばねの損失がある現実のホッピングを並べる。p5.js 1.11.3",
+  "description": "何も失わない理想のホッピングと、ばねの損失がある現実のホッピングを並べる。p5.js 1.11.3",
   "tags": [
     "p5js",
     "physics"
@@ -11,5 +11,5 @@
     "sketch.js"
   ],
   "id": "01a2ab81-5c93-70e6-b1ef-74522db94989",
-  "version_id": "01a2ae6b-ee46-768f-8a9c-8ec10faecc19"
+  "version_id": "01a2ba6e-ec8d-7beb-82d0-99092e80c669"
 }
