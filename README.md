@@ -9,6 +9,9 @@
 | #03 | [`03-wall-bounce/`](03-wall-bounce/) | ブロック崩しの世界と、重力・壁の損失がある自然の世界で、同時にボールを投げる（音が出ます） | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2ab81-7284-70eb-81ab-fcf6f452785e) |
 | #04 | [`04-gacha/`](04-gacha/) | 1000人が、1% のガチャを一斉に100回引く | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2ab81-87c8-7db4-a731-dea8fef6c887) |
 | #05 | [`05-raindrop/`](05-raindrop/) | 空気がない世界とある世界で、同じ高さの雲から同時に雨粒を落とす | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2b599-4250-7464-b060-dbefadeab50e) |
+| #06 | [`06-drunk-walk/`](06-drunk-walk/) | 1歩ごとに家を確かめる人と、たまにしか確かめない人が、同じふらつきで100m先の家へ歩く | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2c238-a913-7933-abb5-530f3644fda4) |
+| #06 | [`06-drunk-formula/`](06-drunk-formula/) | 酔いと体力を決めると、100m先の家に帰りつく確率が出る（遊びで作った式） | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2c238-bf32-743c-891a-580d08233f41) |
+| #06 | [`06-drunk-akabane/`](06-drunk-akabane/) | 本物の赤羽の道を、道しるべを頼りに仮想の家まで歩く | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2c238-d55f-7943-ab4e-bce203686992) |
 
 手元で動かすときは、フォルダの `index.html` をブラウザで開きます。`sketch.js` の先頭の数字を変えると、自分版になります。
 
@@ -65,3 +68,5 @@ API キーは <https://codepen.io/settings/api> で作ります。`.env` はコ�
 ## ライセンス
 
 [MIT](LICENSE)。p5.js は CDN から読み込んでいて、このリポジトリには含みません（[p5.js のライセンス](https://github.com/processing/p5.js/blob/main/license.txt)）。
+
+`06-drunk-akabane/` の道のデータは © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors で、[ODbL](https://opendatacommons.org/licenses/odbl/) です（MIT の対象外）。
