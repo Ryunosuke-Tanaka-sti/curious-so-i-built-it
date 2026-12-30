@@ -1,0 +1,14 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "隠した文字を、調べて見つける",
+  "description": "写真の色の最後の1けただけを取り出して、隠した所を見つける。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "steganography"
+  ],
+  "files": [
+    "index.html",
+    "photo.js",
+    "sketch.js"
+  ]
+}

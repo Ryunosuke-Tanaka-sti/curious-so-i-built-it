@@ -1,0 +1,13 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "棒に巻いて書いて、ほどくと暗号になる",
+  "description": "棒に巻いた帯に文を書き、ほどくと字の順番が入れかわる。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "cipher"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ]
+}

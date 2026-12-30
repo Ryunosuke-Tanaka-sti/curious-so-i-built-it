@@ -1,0 +1,13 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "文字を入れかえると、暗号になる",
+  "description": "字と字の対応をばらばらに入れかえて、暗号を作る。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "cipher"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "#07 監視カメラの映像で、身長がわかる？",
+  "description": "監視カメラの高さと角度2つから、歩いている人の身長を計算する。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "math"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ],
+  "id": "01a2c7b4-c4fd-7a24-873a-b6eb3898deb1",
+  "version_id": "01a2c7b4-c4fd-7a25-aec6-cfec9df1a7d1"
+}

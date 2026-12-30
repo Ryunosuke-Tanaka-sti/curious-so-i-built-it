@@ -1,0 +1,13 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "棒の暗号を、全部試して破る",
+  "description": "棒の太さを順に変えて、読める文が出るまで試す。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "cipher"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ]
+}

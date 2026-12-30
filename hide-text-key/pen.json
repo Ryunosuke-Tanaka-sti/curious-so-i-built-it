@@ -1,0 +1,14 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "合言葉で、写真じゅうに散らす",
+  "description": "合言葉で決めた順番で、小説を写真全体に散らして隠す。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "steganography"
+  ],
+  "files": [
+    "index.html",
+    "photo.js",
+    "sketch.js"
+  ]
+}

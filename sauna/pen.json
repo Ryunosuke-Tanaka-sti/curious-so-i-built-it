@@ -1,0 +1,13 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "水をかけて、あおいでみる",
+  "description": "サウナの石に水をかけ、出た熱い空気をタオルであおいで下ろす。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "physics"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ]
+}
