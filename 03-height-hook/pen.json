@@ -1,0 +1,15 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "#03 この人の身長、計算できる？",
+  "description": "カメラの高さと角度から、映っている人の身長を計算する。その入口のデモ。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "math"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ],
+  "id": "01a2c7b4-9411-72c1-aaa7-f96302d545e0",
+  "version_id": "01a2c9c6-a7b1-7bc8-9ab8-51c19123e85d"
+}

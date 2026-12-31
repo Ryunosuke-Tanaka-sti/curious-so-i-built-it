@@ -1,0 +1,15 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "#13 同じ紙を、広げて、丸めて落とす",
+  "description": "重さも体積も同じ紙を、広げたままと丸めた形で、同時に落とす。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "physics"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ],
+  "id": "01a2c7b4-dc66-726e-a588-71bcc769373a",
+  "version_id": "01a2c9c6-af59-7bc8-974b-412f8cd9575a"
+}

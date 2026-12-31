@@ -1,0 +1,15 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "#02 酔っ払いは、家まで何倍歩いてる？",
+  "description": "1歩ごとに家を確かめる人と、たまにしか確かめない人が、同じふらつきで100m先の家へ歩く。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "simulation"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ],
+  "id": "01a2c238-a913-7933-abb5-530f3644fda4",
+  "version_id": "01a2c9c6-a49a-7a66-8739-e34b028ef09e"
+}
