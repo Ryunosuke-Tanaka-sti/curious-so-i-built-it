@@ -14,11 +14,11 @@
 | #04 | [`04-hide-text-hide/`](04-hide-text-hide/) | 写真の色の最後の1けたに、小説を1本まるごと隠して取り出す | 準備中 |
 | #04 | [`04-hide-text-found/`](04-hide-text-found/) | 写真の色の最後の1けただけを取り出して、隠した所を見つける | 準備中 |
 | #04 | [`04-hide-text-key/`](04-hide-text-key/) | 合言葉で決めた順番で、小説を写真全体に散らして隠す | 準備中 |
-| #05 | [`05-sauna/`](05-sauna/) | サウナの石に水をかけ、出た熱い空気をタオルであおいで下ろす | 準備中 |
-| #06 | [`06-noise-cancel/`](06-noise-cancel/) | 低い音と高い音に、同じだけ遅れた逆向きの音を重ねる。音が出ます | 準備中 |
-| #07 | [`07-why-air-stays-crowd/`](07-why-air-stays-crowd/) | 空気の粒がぶつかり合いながら、重力で下に詰まる様子を見る | 準備中 |
-| #07 | [`07-why-air-stays-moon/`](07-why-air-stays-moon/) | 重力の弱い月で、空気の粒が飛び出していく様子を見る | 準備中 |
-| #08 | [`08-cipher-rod/`](08-cipher-rod/) | 棒に巻いた帯に文を書き、ほどくと字の順番が入れかわる | 準備中 |
+| #05 | [`05-sauna/`](05-sauna/) | サウナの石に水をかけ、出た熱い空気をタオルであおいで下ろす | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2cf43-3c8d-7875-8675-e85d2b23c2de) |
+| #06 | [`06-noise-cancel/`](06-noise-cancel/) | 低い音と高い音に、同じだけ遅れた逆向きの音を重ねる。音が出ます | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2cf43-53b1-787a-9e33-2b292c442ae2) |
+| #07 | [`07-why-air-stays-crowd/`](07-why-air-stays-crowd/) | 空気の粒がぶつかり合いながら、重力で下に詰まる様子を見る | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2cf43-683c-7086-bf10-ec921c926948) |
+| #07 | [`07-why-air-stays-moon/`](07-why-air-stays-moon/) | 重力の弱い月で、空気の粒が飛び出していく様子を見る | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2cf43-7cf9-708a-87fe-95797b09e15d) |
+| #08 | [`08-cipher-rod/`](08-cipher-rod/) | 棒に巻いた帯に文を書き、ほどくと字の順番が入れかわる | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2cf43-9318-708f-bcab-a312fd005645) |
 | #08 | [`08-cipher-rod-crack/`](08-cipher-rod-crack/) | 棒の太さを順に変えて、読める文が出るまで試す | 準備中 |
 | #08 | [`08-cipher-wheel/`](08-cipher-wheel/) | 文字の輪を回して、字を決まった数だけずらす | 準備中 |
 | #08 | [`08-cipher-shift-crack/`](08-cipher-shift-crack/) | ずらす数を順に変えて、読める文が出るまで試す | 準備中 |
