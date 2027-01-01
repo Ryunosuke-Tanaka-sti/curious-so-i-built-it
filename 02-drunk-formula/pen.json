@@ -1,0 +1,15 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "#02 酔っ払い方程式で、帰りつく確率",
+  "description": "酔いと体力を決めると、100m先の家に帰りつく確率が出る。遊びで作った式。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "simulation"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ],
+  "id": "01a2c238-bf32-743c-891a-580d08233f41",
+  "version_id": "01a2c9c6-a178-71cb-ae58-e680faa04930"
+}

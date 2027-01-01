@@ -1,0 +1,15 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "#11 ブロック崩しのボールは、なぜ止まらない？",
+  "description": "何も失わないブロック崩しの世界と、重力・壁の損失がある自然の世界で、同時にボールを投げる。壁で勢いを失うときだけ音が鳴る。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "physics"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ],
+  "id": "01a2ab81-7284-70eb-81ab-fcf6f452785e",
+  "version_id": "01a2c9c6-abab-71cb-9ce0-1a1d8e7848b5"
+}

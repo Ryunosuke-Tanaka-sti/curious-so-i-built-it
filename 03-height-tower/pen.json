@@ -1,0 +1,15 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "#03 鉄塔の高さ、登らずに測れる？",
+  "description": "距離と見上げる角度から、鉄塔の高さを計算する。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "math"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ],
+  "id": "01a2c7b4-ae1f-725f-af5e-b817719e12e5",
+  "version_id": "01a2c9c6-a936-7bc8-8a38-a67fd80f25e8"
+}

@@ -1,0 +1,15 @@
+{
+  "user": "ReiRyuSTI",
+  "title": "#02 赤羽の道で、酔っ払いは帰りつける？",
+  "description": "本物の赤羽の道を、道しるべを頼りに仮想の家まで歩く。地図のデータは © OpenStreetMap contributors（ODbL）。p5.js 1.11.3",
+  "tags": [
+    "p5js",
+    "simulation"
+  ],
+  "files": [
+    "index.html",
+    "sketch.js"
+  ],
+  "id": "01a2c238-d55f-7943-ab4e-bce203686992",
+  "version_id": "01a2c9c6-a1bd-7bc8-bff5-a606df1a2d41"
+}
