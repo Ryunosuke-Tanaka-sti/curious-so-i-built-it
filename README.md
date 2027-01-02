@@ -19,11 +19,11 @@
 | #07 | [`07-why-air-stays-crowd/`](07-why-air-stays-crowd/) | 空気の粒がぶつかり合いながら、重力で下に詰まる様子を見る | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2cf43-683c-7086-bf10-ec921c926948) |
 | #07 | [`07-why-air-stays-moon/`](07-why-air-stays-moon/) | 重力の弱い月で、空気の粒が飛び出していく様子を見る | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2cf43-7cf9-708a-87fe-95797b09e15d) |
 | #08 | [`08-cipher-rod/`](08-cipher-rod/) | 棒に巻いた帯に文を書き、ほどくと字の順番が入れかわる | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2cf43-9318-708f-bcab-a312fd005645) |
-| #08 | [`08-cipher-rod-crack/`](08-cipher-rod-crack/) | 棒の太さを順に変えて、読める文が出るまで試す | 準備中 |
-| #08 | [`08-cipher-wheel/`](08-cipher-wheel/) | 文字の輪を回して、字を決まった数だけずらす | 準備中 |
-| #08 | [`08-cipher-shift-crack/`](08-cipher-shift-crack/) | ずらす数を順に変えて、読める文が出るまで試す | 準備中 |
-| #08 | [`08-cipher-swap/`](08-cipher-swap/) | 字と字の対応をばらばらに入れかえて、暗号を作る | 準備中 |
-| #08 | [`08-cipher-swap-crack/`](08-cipher-swap-crack/) | 字の出やすさと並びやすさを手がかりに、入れかえた暗号を解く | 準備中 |
+| #08 | [`08-cipher-rod-crack/`](08-cipher-rod-crack/) | 棒の太さを順に変えて、読める文が出るまで試す | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2d477-65d8-7cac-bf4b-89135211becd) |
+| #08 | [`08-cipher-wheel/`](08-cipher-wheel/) | 文字の輪を回して、字を決まった数だけずらす | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2d477-7be4-74ff-b693-b69ac36a920d) |
+| #08 | [`08-cipher-shift-crack/`](08-cipher-shift-crack/) | ずらす数を順に変えて、読める文が出るまで試す | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2d477-9157-7859-90c6-1791914f8121) |
+| #08 | [`08-cipher-swap/`](08-cipher-swap/) | 字と字の対応をばらばらに入れかえて、暗号を作る | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2d477-a6ab-7cb7-84a9-0fd40f56f456) |
+| #08 | [`08-cipher-swap-crack/`](08-cipher-swap-crack/) | 字の出やすさと並びやすさを手がかりに、入れかえた暗号を解く | [CodePen](https://codepen.io/editor/ReiRyuSTI/pen/01a2d477-c043-7868-9591-d7832ab4f29f) |
 | #09 | [`09-book-cipher-make/`](09-book-cipher-make/) | 本の中の字の場所を数字で書いて、暗号を作る | 準備中 |
 | #09 | [`09-book-cipher-crack/`](09-book-cipher-crack/) | 本を1冊ずつ試して、数字の暗号を読む | 準備中 |
 | #09 | [`09-book-cipher-twice/`](09-book-cipher-twice/) | 同じ数字の暗号を2冊の本で読むと、別々の文が出る | 準備中 |
