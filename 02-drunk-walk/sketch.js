@@ -198,7 +198,7 @@ function drawScene() {
       const w = textWidth(`${Math.round(far)}m`);
       fill(INK);
       textSize(14);
-      text("真ん中の人は", W - 10 - w, PANEL + 18);
+      text("中央値は", W - 10 - w, PANEL + 18);
     }
     pop();
   });
